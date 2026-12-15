@@ -42,8 +42,8 @@ const copy = {
 
 const socialLinks: { name: SocialName; label: string; handle: Record<Locale, string>; href: string; hidden?: boolean }[] = [
   { name: "facebook", label: "Facebook", handle: { vi: "ANH COFFEE", en: "ANH COFFEE" }, href: "https://www.facebook.com/profile.php?id=61596190678510" },
-  { name: "instagram", label: "Instagram", handle: { vi: "@orbiscoffee", en: "@orbiscoffee" }, href: "https://instagram.com/orbiscoffee", hidden: true },
-  { name: "tiktok", label: "TikTok", handle: { vi: "@anhcoffee", en: "@anhcoffee" }, href: "https://www.tiktok.com/@anhcoffee8" },
+  { name: "instagram", label: "Instagram", handle: { vi: "@anhcoffeebyorbis", en: "@anhcoffeebyorbis" }, href: "https://www.instagram.com/anhcoffeebyorbis" },
+  { name: "tiktok", label: "TikTok", handle: { vi: "@anhcoffee8", en: "@anhcoffee8" }, href: "https://www.tiktok.com/@anhcoffee8" },
   { name: "zalo", label: "Zalo", handle: { vi: "0987 892 090", en: "0987 892 090" }, href: "https://zalo.me/0987892090" },
 ];
 
