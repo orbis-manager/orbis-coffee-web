@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import Container from "@/components/ui/Container";
+import SocialIcon from "@/components/ui/SocialIcon";
 import Text from "@/components/ui/Text";
 import type { Dictionary } from "@/content/dictionary";
+import { socialLinks } from "@/content/social-links";
 import type { Locale } from "@/lib/i18n";
 
 export default function Footer({
@@ -12,11 +14,7 @@ export default function Footer({
   locale: Locale;
   dict: Dictionary;
 }) {
-  const exploreHrefs = [
-    `/${locale}`,
-    `/${locale}/san-pham`,
-    `/${locale}/nghi-thuc-pha-che`,
-  ];
+  const exploreHrefs = [`/${locale}`, `/${locale}/san-pham`];
 
   return (
     <footer className="w-full bg-surface-container-low shadow-[0_-1px_8px_rgba(89,64,29,0.03)]">
@@ -24,10 +22,10 @@ export default function Footer({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-desktop items-start">
           <div className="md:col-span-5 flex flex-col gap-space-sm">
             <div className="flex items-center gap-space-sm">
-              <Logo className="h-8 w-8 shrink-0 text-on-surface" />
+              <Logo className="h-8 w-8 shrink-0" />
               <span className="flex flex-col items-start">
                 <span className="font-display text-headline-sm uppercase tracking-tight text-on-surface">
-                  ORBIS COFFEE
+                  ANH COFFEE
                 </span>
                 <span className="font-sans text-label-sm tracking-[0.2em] text-primary uppercase">
                   {dict.header.tagline}
@@ -37,6 +35,20 @@ export default function Footer({
             <Text as="p" scale="body-sm" className="text-on-surface-variant max-w-sm mt-space-xs">
               {dict.footer.description}
             </Text>
+            <div className="flex items-center gap-space-sm pt-space-xs">
+              {socialLinks.filter((link) => !link.hidden).map(({ name, label, href }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="w-10 h-10 rounded-[9999px] border border-outline-variant text-secondary flex items-center justify-center hover:bg-inverse-surface hover:border-inverse-surface hover:text-primary-fixed transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <SocialIcon name={name} className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="md:col-span-3 flex flex-col gap-space-md">
@@ -64,7 +76,6 @@ export default function Footer({
               <Text as="p" scale="title-md" className="text-on-surface">
                 {dict.footer.contactName}
               </Text>
-              <p>{dict.footer.address}</p>
               <p className="mt-space-xs">{dict.footer.email}</p>
               <p>{dict.footer.phone}</p>
             </div>

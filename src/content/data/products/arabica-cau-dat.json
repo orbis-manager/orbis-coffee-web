@@ -1,0 +1,251 @@
+{
+  "slug": "arabica-cau-dat",
+  "name": {
+    "vi": "Arabica Cầu Đất",
+    "en": "Cau Dat Arabica"
+  },
+  "subtitle": {
+    "vi": "Hương vị cao nguyên trong từng giọt cà phê",
+    "en": "The flavor of the highlands in every drop"
+  },
+  "pills": [
+    {
+      "vi": "Arabica",
+      "en": "Arabica"
+    },
+    {
+      "vi": "Xuất xứ Việt Nam",
+      "en": "Origin: Vietnam"
+    },
+    {
+      "vi": "Rang mộc",
+      "en": "Pure roast"
+    }
+  ],
+  "intro": [
+    {
+      "vi": "Cách trung tâm Đà Lạt khoảng 20 km về phía đông nam, Cầu Đất nằm ở độ cao hơn 1.500 mét so với mực nước biển. Khí hậu mát quanh năm, sương sớm dày và nhiệt độ chênh lệch giữa ngày và đêm khiến quả cà phê chín chậm. Nhờ vậy, hạt Arabica Cầu Đất tích tụ nhiều đường tự nhiên và hương thơm tinh tế, điều mà ít vùng trồng nào ở Việt Nam có được.",
+      "en": "About 20 km southeast of central Da Lat, Cau Dat sits more than 1,500 meters above sea level. The cool climate year-round, thick morning mist and the wide gap between day and night temperatures let the coffee cherries ripen slowly. As a result, Cau Dat Arabica beans build up plenty of natural sugars and a delicate aroma, something few growing regions in Vietnam can offer."
+    }
+  ],
+  "fact": {
+    "value": "1.500m+",
+    "text": {
+      "vi": "Cầu Đất nằm ở độ cao hơn 1.500 mét so với mực nước biển.",
+      "en": "Cau Dat lies more than 1,500 meters above sea level."
+    }
+  },
+  "flavor": [
+    {
+      "label": {
+        "vi": "Hương thơm",
+        "en": "Aroma"
+      },
+      "text": {
+        "vi": "Dịu dàng, nổi bật với nốt hương hoa và trái cây.",
+        "en": "Gentle, with prominent floral and fruity notes."
+      }
+    },
+    {
+      "label": {
+        "vi": "Vị chua",
+        "en": "Acidity"
+      },
+      "text": {
+        "vi": "Chua thanh tự nhiên, nhẹ nhàng và dễ chịu.",
+        "en": "Naturally bright, mild and pleasant acidity."
+      }
+    },
+    {
+      "label": {
+        "vi": "Vị đắng",
+        "en": "Bitterness"
+      },
+      "text": {
+        "vi": "Êm dịu, không quá gắt.",
+        "en": "Smooth, never harsh."
+      }
+    },
+    {
+      "label": {
+        "vi": "Hậu vị",
+        "en": "Aftertaste"
+      },
+      "text": {
+        "vi": "Ngọt thanh, sạch vị và lưu lại cảm giác dễ chịu.",
+        "en": "Light sweetness, a clean finish and a pleasant lingering feel."
+      }
+    }
+  ],
+  "why": {
+    "title": {
+      "vi": "Vì sao nên chọn Arabica Cầu Đất?",
+      "en": "Why choose Cau Dat Arabica?"
+    },
+    "text": [],
+    "items": [
+      {
+        "vi": "Nguồn gốc từ vùng trồng cà phê Cầu Đất, Đà Lạt, Việt Nam.",
+        "en": "Sourced from the Cau Dat coffee-growing region of Da Lat, Vietnam."
+      },
+      {
+        "vi": "Hạt cà phê được tuyển chọn kỹ lưỡng.",
+        "en": "Carefully selected coffee beans."
+      },
+      {
+        "vi": "Hương vị đặc trưng, phù hợp với người yêu thích cà phê nguyên chất.",
+        "en": "A distinctive flavor, ideal for lovers of pure coffee."
+      },
+      {
+        "vi": "Phù hợp với nhiều phương pháp pha chế như Pour Over, V60, Espresso, French Press và máy pha cà phê.",
+        "en": "Suitable for many brewing methods, including Pour Over, V60, Espresso, French Press and coffee machines."
+      }
+    ]
+  },
+  "brews": [
+    {
+      "icon": "pour",
+      "method": {
+        "vi": "Pour over (V60, Chemex)",
+        "en": "Pour over (V60, Chemex)"
+      },
+      "note": {
+        "vi": "Làm nổi bật hương hoa và vị chua thanh",
+        "en": "Highlights the floral aroma and bright acidity"
+      }
+    },
+    {
+      "icon": "phin",
+      "method": {
+        "vi": "Phin",
+        "en": "Phin filter"
+      },
+      "note": {
+        "vi": "Vị êm, đậm đà nhưng vẫn dịu",
+        "en": "Smooth and rich, yet gentle"
+      }
+    },
+    {
+      "icon": "espresso",
+      "method": {
+        "vi": "Espresso",
+        "en": "Espresso"
+      },
+      "note": {
+        "vi": "Cà phê đậm, ngọt hậu, lớp crema đẹp",
+        "en": "Bold coffee, sweet finish, beautiful crema"
+      }
+    },
+    {
+      "icon": "cold",
+      "method": {
+        "vi": "Cold brew",
+        "en": "Cold brew"
+      },
+      "note": {
+        "vi": "Mát, ngọt tự nhiên, ít đắng",
+        "en": "Cool, naturally sweet, low bitterness"
+      }
+    }
+  ],
+  "specs": [
+    {
+      "label": {
+        "vi": "Tên sản phẩm",
+        "en": "Product name"
+      },
+      "value": {
+        "vi": "Arabica Cầu Đất",
+        "en": "Cau Dat Arabica"
+      }
+    },
+    {
+      "label": {
+        "vi": "Xuất xứ",
+        "en": "Origin"
+      },
+      "value": {
+        "vi": "Việt Nam",
+        "en": "Vietnam"
+      }
+    },
+    {
+      "label": {
+        "vi": "Giống cà phê",
+        "en": "Coffee variety"
+      },
+      "value": {
+        "vi": "Arabica",
+        "en": "Arabica"
+      }
+    },
+    {
+      "label": {
+        "vi": "Phương pháp rang",
+        "en": "Roasting method"
+      },
+      "value": {
+        "vi": "Rang mộc",
+        "en": "Pure roast"
+      }
+    },
+    {
+      "label": {
+        "vi": "Quy cách",
+        "en": "Package sizes"
+      },
+      "value": {
+        "vi": "100g / 250g / 500g / 1kg",
+        "en": "100g / 250g / 500g / 1kg"
+      }
+    },
+    {
+      "label": {
+        "vi": "Hình thức",
+        "en": "Form"
+      },
+      "value": {
+        "vi": "Nguyên hạt hoặc xay theo yêu cầu",
+        "en": "Whole bean or ground to order"
+      }
+    }
+  ],
+  "sizes": [
+    "100g",
+    "250g",
+    "500g",
+    "1kg"
+  ],
+  "forms": [
+    "Nguyên hạt",
+    "Xay theo yêu cầu"
+  ],
+  "closing": {
+    "vi": "Hãy để mỗi buổi sáng bắt đầu bằng một tách Arabica Cầu Đất, nơi hương vị của cao nguyên Đà Lạt hiện diện trong từng ngụm cà phê.",
+    "en": "Start every morning with a cup of Cau Dat Arabica, where the flavor of the Da Lat highlands is present in every sip."
+  },
+  "phone": "0987892090",
+  "images": [
+    {
+      "src": "/images/products/anh-coffee-front-1600x2000.webp",
+      "alt": {
+        "vi": "Mặt trước túi",
+        "en": "Front of the bag"
+      }
+    },
+    {
+      "src": "/images/products/anh-coffee-back-1600x2000.webp",
+      "alt": {
+        "vi": "Mặt sau túi — thông tin sản phẩm",
+        "en": "Back of the bag — product information"
+      }
+    },
+    {
+      "src": "/images/products/anh-coffee-trio-1600x2000.webp",
+      "alt": {
+        "vi": "Túi nhìn từ các góc",
+        "en": "The bag from different angles"
+      }
+    }
+  ]
+}
