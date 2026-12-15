@@ -14,11 +14,7 @@ export default function Footer({
   locale: Locale;
   dict: Dictionary;
 }) {
-  const exploreHrefs = [
-    `/${locale}`,
-    `/${locale}/san-pham`,
-    `/${locale}/nghi-thuc-pha-che`,
-  ];
+  const exploreHrefs = [`/${locale}`, `/${locale}/san-pham`];
 
   return (
     <footer className="w-full bg-surface-container-low shadow-[0_-1px_8px_rgba(89,64,29,0.03)]">
@@ -80,7 +76,6 @@ export default function Footer({
               <Text as="p" scale="title-md" className="text-on-surface">
                 {dict.footer.contactName}
               </Text>
-              <p>{dict.footer.address}</p>
               <p className="mt-space-xs">{dict.footer.email}</p>
               <p>{dict.footer.phone}</p>
             </div>

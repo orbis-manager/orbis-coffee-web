@@ -1,16 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 import ProductCard from "@/components/ProductCard";
 import Button from "@/components/ui/Button";
-import Container from "@/components/ui/Container";
-import HeroIntro from "@/components/HeroIntro";
 import Icon from "@/components/ui/Icon";
+import SocialIcon from "@/components/ui/SocialIcon";
 import Text from "@/components/ui/Text";
+import HeroIntro from "@/components/HeroIntro";
 import type { Product } from "@/content/products";
 import type { Locale } from "@/lib/i18n";
 
-type Category = "all" | "arabica" | "robusta" | "culi";
+function formatPhone(phone: string) {
+  return phone.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3");
+}
 
 const copy = {
   vi: {
@@ -26,23 +29,16 @@ const copy = {
       { value: "1.650m", label: "Độ cao tối đa", count: 1650, suffix: "m" },
       { value: "100%", label: "Hái chín thủ công" },
     ],
-    filters: ["Tất cả", "Arabica", "Robusta", "Culi"] as const,
     count: "sản phẩm được tuyển chọn",
-    sort: "Sắp xếp",
-    featured: "Nổi bật",
-    low: "Giá thấp đến cao",
-    high: "Giá cao đến thấp",
-    storyEyebrow: "Triết lý ANH COFFEE",
-    storyTitle: "Tôn vinh bản sắc thổ nhưỡng Việt Nam",
-    story: "Chúng tôi tuyển chọn những hạt cà phê đặc trưng từ các vùng trồng giàu bản sắc, sau đó rang mộc theo từng mẻ nhỏ để làm nổi bật hương vị tự nhiên trong mỗi tách cà phê.",
-    featureOne: "Tuyển chọn theo vùng trồng",
-    featureOneText: "Mỗi dòng cà phê mang dấu ấn riêng của vùng đất và giống hạt.",
-    featureTwo: "Rang mộc mẻ nhỏ",
-    featureTwoText: "Tôn trọng đặc tính tự nhiên của hạt trong từng mẻ rang.",
-    contactTitle: "Bạn cần tư vấn chọn cà phê?",
-    contactText: "ANH COFFEE sẵn sàng hỗ trợ lựa chọn hạt, mức rang và cách pha phù hợp với gu thưởng thức của bạn.",
-    contact: "Liên hệ ANH COFFEE",
-    empty: "Chưa có sản phẩm trong danh mục này.",
+    orderEyebrow: "Cách đặt hàng",
+    orderTitlePrefix: "Đặt cà phê ",
+    orderTitleEm: "trong 3 bước",
+    orderIntro: "Chọn dòng cà phê, quy cách và hình thức bạn muốn, rồi gọi hoặc nhắn Zalo cho chúng tôi.",
+    step1Title: "Chọn dòng cà phê",
+    step2Title: "Chọn quy cách & hình thức",
+    step3Title: "Liên hệ mua ngay",
+    zalo: "Nhắn Zalo",
+    moreContact: "Thông tin liên hệ khác",
   },
   en: {
     eyebrow: "Curated selection • Vietnamese coffee terroir",
@@ -57,33 +53,18 @@ const copy = {
       { value: "1,650m", label: "Peak elevation", count: 1650, suffix: "m" },
       { value: "100%", label: "Hand-picked" },
     ],
-    filters: ["All coffee", "Arabica", "Robusta", "Culi"] as const,
     count: "curated coffees",
-    sort: "Sort",
-    featured: "Featured",
-    low: "Price: low to high",
-    high: "Price: high to low",
-    storyEyebrow: "The ANH COFFEE approach",
-    storyTitle: "Celebrating the character of Vietnamese terroir",
-    story: "We select distinctive coffees from expressive growing regions, then roast in small batches to bring out the beans’ natural character in every cup.",
-    featureOne: "Selected by origin",
-    featureOneText: "Each coffee reflects the character of its growing region and varietal.",
-    featureTwo: "Small-batch roasting",
-    featureTwoText: "Every roast respects the beans’ natural qualities.",
-    contactTitle: "Need help choosing your coffee?",
-    contactText: "ANH COFFEE can help you find the beans, roast, and brew method that suit your taste.",
-    contact: "Contact ANH COFFEE",
-    empty: "There are no products in this category yet.",
+    orderEyebrow: "How to order",
+    orderTitlePrefix: "Order coffee ",
+    orderTitleEm: "in 3 steps",
+    orderIntro: "Pick your coffee, size, and grind, then call or message us on Zalo.",
+    step1Title: "Choose your coffee",
+    step2Title: "Choose size & grind",
+    step3Title: "Contact to order",
+    zalo: "Message Zalo",
+    moreContact: "Other contact info",
   },
 };
-
-const categories = ["all", "arabica", "robusta", "culi"] as const;
-
-function categoryFor(product: Product): Exclude<Category, "all"> {
-  const text = `${product.category.en} ${product.name.en}`.toLowerCase();
-  if (text.includes("culi") || text.includes("peaberry")) return "culi";
-  return text.includes("arabica") ? "arabica" : "robusta";
-}
 
 export default function ProductCollection({
   products,
@@ -95,38 +76,8 @@ export default function ProductCollection({
   viewDetailLabel: string;
 }) {
   const labels = copy[locale];
-  const [category, setCategory] = useState<Category>("all");
-  const [sort, setSort] = useState("featured");
-  const sortLabel = sort === "price-asc" ? labels.low : sort === "price-desc" ? labels.high : labels.featured;
 
-  const visibleProducts = useMemo(() => {
-    const filtered = category === "all" ? [...products] : products.filter((product) => categoryFor(product) === category);
-    if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
-    if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
-    return filtered;
-  }, [category, products, sort]);
-
-  // Sliding "thumb" behind the active filter pill.
-  const thumbRef = useRef<HTMLSpanElement>(null);
-  const buttonRefs = useRef<Partial<Record<Category, HTMLButtonElement>>>({});
-
-  const moveThumb = useCallback((active: Category) => {
-    const btn = buttonRefs.current[active];
-    const thumb = thumbRef.current;
-    if (!btn || !thumb) return;
-    thumb.style.width = `${btn.offsetWidth}px`;
-    thumb.style.transform = `translateX(${btn.offsetLeft}px)`;
-  }, []);
-
-  useEffect(() => {
-    moveThumb(category);
-    const handleResize = () => moveThumb(category);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [category, moveThumb]);
-
-  // Cards fade/stagger in whenever the visible set changes (first paint,
-  // category filter, or sort), mirroring sample/web/product-list-header.html.
+  // Cards fade/stagger in on first paint, mirroring sample/web/product-list-header.html.
   // Each card is rendered with "plp-card-pre" (hidden) already present in its
   // JSX, so the very first paint — SSR or a freshly-mounted card after a
   // filter change — is guaranteed to show the hidden state. This effect only
@@ -151,7 +102,7 @@ export default function ProductCollection({
       setTimeout(() => card.classList.remove("plp-card-pre"), i * 90)
     );
     return () => timeouts.forEach(clearTimeout);
-  }, [visibleProducts]);
+  }, [products]);
 
   return (
     <div className="flex flex-col w-full">
@@ -190,13 +141,10 @@ export default function ProductCollection({
           <div
             data-reveal
             style={{ "--hero-d": "0.7s" } as React.CSSProperties}
-            className="flex justify-center flex-wrap gap-0 mt-space-sm"
+            className="grid grid-cols-3 w-fit mx-auto divide-x divide-outline-variant/40 mt-space-sm"
           >
-            {labels.facts.map((fact, index) => (
-              <div
-                key={fact.label}
-                className={`px-space-lg text-center ${index > 0 ? "border-l border-outline-variant/40" : ""}`}
-              >
+            {labels.facts.map((fact) => (
+              <div key={fact.label} className="px-space-sm sm:px-space-lg text-center">
                 <Text
                   as="span"
                   scale="headline-sm"
@@ -218,93 +166,114 @@ export default function ProductCollection({
         <div
           data-reveal
           style={{ "--hero-d": "0.85s" } as React.CSSProperties}
-          className="sticky top-20 z-[5] flex flex-wrap items-center justify-between gap-x-space-lg gap-y-space-sm py-space-md border-y border-outline-variant/30 bg-surface/90 backdrop-blur-md"
+          className="flex items-center justify-between py-space-md border-y border-outline-variant/30 mb-space-xl"
         >
-          <div className="plp-pills relative flex items-center gap-[2px] h-10 p-1 rounded-[9999px] bg-surface-container-high max-[720px]:w-full" role="group" aria-label={labels.sort}>
-            <span ref={thumbRef} aria-hidden="true" className="plp-thumb" />
-            {categories.map((item, index) => (
-              <button
-                key={item}
-                type="button"
-                ref={(el) => {
-                  if (el) buttonRefs.current[item] = el;
-                }}
-                onClick={() => setCategory(item)}
-                aria-pressed={category === item}
-                className={`relative z-[1] px-space-md max-[720px]:flex-1 rounded-[9999px] font-sans text-label-md max-[720px]:text-[11.5px] tracking-[0.1em] max-[720px]:tracking-[0.06em] uppercase whitespace-nowrap transition-colors duration-300 ${category === item ? "text-inverse-on-surface" : "text-on-surface-variant hover:text-on-surface"}`}
-              >
-                {labels.filters[index]}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-space-md max-[720px]:w-full max-[720px]:justify-between">
-            <Text as="span" scale="label-md" className="text-outline uppercase tracking-wider whitespace-nowrap"><strong className="text-on-surface">{visibleProducts.length}</strong> {labels.count}</Text>
-            <label className="relative flex items-center h-10 pl-space-md pr-9 rounded-[9999px] bg-surface-container-high hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer focus-within:ring-2 focus-within:ring-primary">
-              <span className="pointer-events-none flex items-center gap-space-xs whitespace-nowrap font-sans text-label-sm text-on-surface-variant">
-                <span className="uppercase tracking-wider">{labels.sort}</span>
-                <span className="font-semibold text-on-surface">{sortLabel}</span>
-              </span>
-              <select
-                value={sort}
-                onChange={(event) => setSort(event.target.value)}
-                aria-label={labels.sort}
-                className="absolute inset-0 w-full h-full cursor-pointer opacity-0"
-              >
-                <option value="featured">{labels.featured}</option>
-                <option value="price-asc">{labels.low}</option>
-                <option value="price-desc">{labels.high}</option>
-              </select>
-              <Icon name="chevronDown" className="pointer-events-none absolute right-space-sm w-3.5 h-3.5 text-on-surface-variant" />
-            </label>
-          </div>
+          <Text as="span" scale="label-md" className="text-outline uppercase tracking-wider whitespace-nowrap"><strong className="text-on-surface">{products.length}</strong> {labels.count}</Text>
         </div>
-        {visibleProducts.length ? (
-          <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-xl items-stretch pt-space-xl">
-            {visibleProducts.map((product) => (
-              <div key={product.slug} className="plp-card plp-card-pre h-full">
-                <ProductCard product={product} locale={locale} viewDetailLabel={viewDetailLabel} />
-              </div>
-            ))}
-          </div>
-        ) : <Text as="p" scale="body-md" className="py-space-2xl text-center text-on-surface-variant">{labels.empty}</Text>}
+        <div ref={gridRef} className="grid grid-cols-1 lg:grid-cols-3 gap-space-xl items-stretch">
+          {products.map((product) => (
+            <div key={product.slug} className="plp-card plp-card-pre h-full">
+              <ProductCard product={product} locale={locale} viewDetailLabel={viewDetailLabel} horizontalOnTablet />
+            </div>
+          ))}
+        </div>
       </section>
       </HeroIntro>
 
-      <section className="w-full bg-surface-container-low py-space-3xl mb-space-3xl">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-center">
-            <div data-anim className="lg:col-span-6 relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container shadow-lg">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={products[0]?.image} alt={products[0]?.name[locale] ?? "ANH COFFEE"} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/60 via-transparent to-transparent" />
-              <Text as="span" scale="label-sm" className="absolute bottom-space-lg left-space-lg text-primary-fixed uppercase tracking-widest">{labels.storyEyebrow}</Text>
+      <section className="order-steps w-full bg-surface-container-low py-space-3xl mb-space-3xl overflow-hidden">
+        <div className="max-w-[1200px] mx-auto px-margin md:px-margin-tablet lg:px-gutter-desktop">
+          <div className="flex flex-wrap items-end justify-between gap-space-lg mb-space-2xl">
+            <div>
+              <Text as="span" scale="label-sm" className="text-primary uppercase tracking-[0.2em]">{labels.orderEyebrow}</Text>
+              <Text as="h2" scale="headline-lg" className="mt-space-xs text-on-surface">
+                {labels.orderTitlePrefix}
+                <em className="italic text-primary">{labels.orderTitleEm}</em>
+              </Text>
             </div>
-            <div data-anim style={{ "--d": "0.15s" } as React.CSSProperties} className="lg:col-span-6 flex flex-col gap-space-lg">
-              <Text as="span" scale="label-sm" className="text-primary uppercase tracking-[0.2em]">{labels.storyEyebrow}</Text>
-              <Text as="h2" scale="headline-lg" className="text-on-surface leading-tight">{labels.storyTitle}</Text>
-              <Text as="p" scale="body-md" className="text-on-surface-variant leading-relaxed">{labels.story}</Text>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-                {[ [labels.featureOne, labels.featureOneText], [labels.featureTwo, labels.featureTwoText] ].map(([title, description]) => (
-                  <div key={title} className="p-space-md bg-surface-container-lowest rounded-lg shadow-sm flex flex-col gap-space-xs">
-                    <Icon name="leaf" className="w-5 h-5 text-primary" />
-                    <Text as="h3" scale="title-md" className="text-on-surface">{title}</Text>
-                    <Text as="p" scale="body-sm" className="text-on-surface-variant">{description}</Text>
-                  </div>
+            <Text as="p" scale="body-md" className="max-w-sm text-on-surface-variant leading-relaxed">
+              {labels.orderIntro}
+            </Text>
+          </div>
+
+          <ol className="relative grid grid-cols-1 lg:grid-cols-3 gap-space-2xl list-none m-0 p-0">
+            <span
+              data-anim
+              aria-hidden="true"
+              className="order-line hidden lg:block absolute top-[34px] left-[34px] right-[34px] h-0 border-t border-dashed border-[#d2b98a]"
+            />
+            <span
+              data-anim
+              aria-hidden="true"
+              className="order-line-v lg:hidden absolute top-[34px] left-[34px] bottom-16 w-0 border-l border-dashed border-[#d2b98a]"
+            />
+
+            <li data-anim style={{ "--d": "0.1s", "--lit": "0.5s" } as React.CSSProperties} className="relative pl-[92px] lg:pl-0">
+              <span className="order-num absolute left-0 top-0 lg:static lg:mb-space-lg inline-grid place-items-center w-[68px] h-[68px] rounded-[9999px] bg-surface-container-lowest border border-[#e3cfa3] font-display italic text-[1.7rem] text-primary">
+                1
+              </span>
+              <Text as="h3" scale="title-lg" className="font-display text-on-surface mb-space-lg">{labels.step1Title}</Text>
+              <div className="flex flex-wrap gap-space-xs">
+                {products.map((product) => (
+                  <Link
+                    key={product.slug}
+                    href={`/${locale}/san-pham/${product.slug}`}
+                    className="px-[14px] py-2 rounded-[9999px] border border-outline-variant/40 bg-surface-container-lowest font-display text-body-md text-on-surface transition-colors duration-300 hover:bg-primary hover:border-primary hover:text-on-primary"
+                  >
+                    {product.name}
+                  </Link>
                 ))}
               </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+            </li>
 
-      <section className="w-full max-w-[1200px] mx-auto px-margin md:px-margin-tablet lg:px-gutter-desktop mb-space-3xl">
-        <div data-anim className="bg-surface-container-lowest p-space-2xl md:p-space-3xl rounded-2xl shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-2xl">
-          <div className="flex flex-col gap-space-md max-w-2xl">
-            <Text as="span" scale="label-sm" className="text-primary uppercase tracking-[0.2em]">{labels.contactTitle}</Text>
-            <Text as="h2" scale="headline-md" className="text-on-surface">{labels.contactTitle}</Text>
-            <Text as="p" scale="body-md" className="text-on-surface-variant">{labels.contactText}</Text>
-          </div>
-          <Button href={`/${locale}/lien-he`} variant="primary" size="lg" className="shrink-0">{labels.contact}</Button>
+            <li data-anim style={{ "--d": "0.25s", "--lit": "1s" } as React.CSSProperties} className="relative pl-[92px] lg:pl-0">
+              <span className="order-num absolute left-0 top-0 lg:static lg:mb-space-lg inline-grid place-items-center w-[68px] h-[68px] rounded-[9999px] bg-surface-container-lowest border border-[#e3cfa3] font-display italic text-[1.7rem] text-primary">
+                2
+              </span>
+              <Text as="h3" scale="title-lg" className="font-display text-on-surface mb-space-lg">{labels.step2Title}</Text>
+              <div className="flex flex-wrap gap-space-xs">
+                {(products[0]?.sizes ?? []).map((size) => (
+                  <span key={size} className="px-[14px] py-2 rounded-[9999px] border border-outline-variant/40 bg-surface-container-lowest font-display text-body-md text-on-surface">
+                    {size}
+                  </span>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-space-xs mt-space-xs">
+                {(products[0]?.forms ?? []).map((form) => (
+                  <span key={form} className="px-[14px] py-2 rounded-[9999px] border border-outline-variant/40 bg-surface-container-lowest font-display italic text-body-md text-on-surface">
+                    {form}
+                  </span>
+                ))}
+              </div>
+            </li>
+
+            <li data-anim style={{ "--d": "0.4s", "--lit": "1.5s" } as React.CSSProperties} className="relative pl-[92px] lg:pl-0">
+              <span className="order-num absolute left-0 top-0 lg:static lg:mb-space-lg inline-grid place-items-center w-[68px] h-[68px] rounded-[9999px] bg-surface-container-lowest border border-[#e3cfa3] font-display italic text-[1.7rem] text-primary">
+                3
+              </span>
+              <Text as="h3" scale="title-lg" className="font-display text-on-surface mb-space-lg">{labels.step3Title}</Text>
+              <div className="grid gap-space-sm">
+                <Button href={`tel:${products[0]?.phone}`} variant="primary" size="lg" className="order-call-ring">
+                  <Icon name="phone" className="w-[18px] h-[18px]" />
+                  {formatPhone(products[0]?.phone ?? "")}
+                </Button>
+                <Button
+                  href={`https://zalo.me/${products[0]?.phone}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="outline"
+                  size="lg"
+                  className="bg-surface-container-lowest"
+                >
+                  <SocialIcon name="zalo" className="w-[18px] h-[18px]" />
+                  {labels.zalo}
+                </Button>
+              </div>
+              <Link href={`/${locale}/lien-he`} className="group inline-flex items-center gap-space-xs mt-space-sm font-sans text-label-sm uppercase tracking-[0.12em] text-primary">
+                {labels.moreContact}
+                <Icon name="arrowForward" className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </li>
+          </ol>
         </div>
       </section>
     </div>

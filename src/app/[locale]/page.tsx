@@ -1,13 +1,14 @@
 import Image from "next/image";
-import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import Text from "@/components/ui/Text";
 import HeroIntro from "@/components/HeroIntro";
+import HeroTitle from "@/components/HeroTitle";
 import ProductCarousel from "@/components/ProductCarousel";
+import ScrollToSectionButton from "@/components/ScrollToSectionButton";
 import { getDict } from "@/content/dictionary";
-import { products } from "@/content/products";
+import { getProducts } from "@/content/products";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 
@@ -25,6 +26,34 @@ function parseStatCount(value: string): { count: number; suffix: string } | null
   return Number.isNaN(count) ? null : { count, suffix: match[2] };
 }
 
+// Ports sample/web/responsive-home-products.html's eyebrow .full/.short
+// toggle: on narrow phones the badge's "Cà Phê Đặc Sản Việt Nam — Buôn Ma
+// Thuột & Đà Lạt" wraps to 2 lines, so it shortens to just the place names
+// after the em dash. Derived from the existing dictionary string (no new
+// translation key) — falls back to the full text if there's no dash.
+function shortenEyebrow(eyebrow: string): string {
+  const parts = eyebrow.split(" — ");
+  return parts.length > 1 ? parts[parts.length - 1] : eyebrow;
+}
+
+// Purely presentational: italicizes the standout word/phrase in the "Our
+// Story" feature titles, matching sample/web/story-badges-options.html's
+// option A (<em>). Falls back to plain text if neither keyword is present
+// (e.g. an English title that doesn't contain either phrase).
+const FEATURE_EMPHASIS = ["100%", "thủ công"];
+function renderFeatureTitle(title: string) {
+  const match = FEATURE_EMPHASIS.find((word) => title.includes(word));
+  if (!match) return title;
+  const index = title.indexOf(match);
+  return (
+    <>
+      {title.slice(0, index)}
+      <em className="italic text-primary">{match}</em>
+      {title.slice(index + match.length)}
+    </>
+  );
+}
+
 export default async function HomePage({
   params,
 }: {
@@ -34,6 +63,7 @@ export default async function HomePage({
   if (!isLocale(localeParam)) notFound();
   const locale: Locale = localeParam;
   const dict = getDict(locale);
+  const products = getProducts(locale);
 
   return (
     <div className="flex flex-col w-full">
@@ -47,33 +77,20 @@ export default async function HomePage({
               style={{ "--hero-d": "0s" } as React.CSSProperties}
               className="inline-flex items-center gap-space-xs px-space-sm py-1 bg-surface-container rounded mb-space-md shadow-sm"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
               <Text as="span" scale="label-sm" className="text-primary font-semibold">
-                {dict.hero.eyebrow}
+                <span className="sm:hidden">{shortenEyebrow(dict.hero.eyebrow)}</span>
+                <span className="hidden sm:inline">{dict.hero.eyebrow}</span>
               </Text>
             </div>
-            <Text
-              as="h1"
-              scale="display-lg"
-              className="text-on-surface leading-[1.08] mb-space-md tracking-tight"
-              aria-label={dict.hero.title}
-            >
-              <span className="hero-line" aria-hidden="true">
-                <span style={{ "--hero-d": "0.15s" } as React.CSSProperties}>
-                  {dict.hero.titleLead1}
-                  <span className="hero-brush">
-                    {dict.hero.titleBrush}
-                    <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
-                      <path pathLength={1} d="M2 15 C 46 7, 88 17, 136 10 C 178 5, 224 16, 296 8" />
-                    </svg>
-                  </span>
-                  {dict.hero.titleLine1Suffix}
-                </span>
-              </span>
-              <span className="hero-line" aria-hidden="true">
-                <span style={{ "--hero-d": "0.3s" } as React.CSSProperties}>{dict.hero.titleLine2}</span>
-              </span>
-            </Text>
+            <HeroTitle
+              title={dict.hero.title}
+              lead1={dict.hero.titleLead1}
+              brush={dict.hero.titleBrush}
+              suffix={dict.hero.titleLine1Suffix}
+              line2={dict.hero.titleLine2}
+              className="font-display text-display-lg-mobile lg:text-display-lg relative isolate text-on-surface leading-[1.08] mb-space-md tracking-tight"
+            />
             <Text
               as="p"
               scale="body-lg"
@@ -91,10 +108,10 @@ export default async function HomePage({
               <Button href={`/${locale}/san-pham`} variant="primary" size="lg">
                 {dict.hero.ctaPrimary}
               </Button>
-              <Button href={`/${locale}#our-story`} variant="text" size="lg">
+              <ScrollToSectionButton targetId="our-story" variant="text" size="lg">
                 <span>{dict.hero.ctaSecondary}</span>
                 <Icon name="arrowForward" className="w-4 h-4" />
-              </Button>
+              </ScrollToSectionButton>
             </div>
             <div
               data-reveal
@@ -127,33 +144,19 @@ export default async function HomePage({
             style={{ "--hero-d": "0.2s" } as React.CSSProperties}
             className="lg:col-span-5 relative flex justify-center mt-space-lg lg:mt-0"
           >
-            <div className="relative w-full max-w-[440px]">
-              <div className="group relative aspect-[4/5] rounded-xl overflow-hidden shadow-[0_20px_48px_-12px_rgba(89,64,29,0.15)] bg-surface-container">
+            <div className="relative w-full lg:max-w-[440px]">
+              <div className="group relative aspect-[3/2] lg:aspect-[4/5] rounded-xl overflow-hidden shadow-[0_20px_48px_-12px_rgba(89,64,29,0.15)] bg-surface-container">
                 <div className="hero-settle absolute inset-0">
                   <Image
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv_lLrg-j2YPNdxLxMFXFShUEMVoZrkv-bLN-fLhO0w63eyjGir0MFhCkNy9O-holau3WLMpC5i6ZPO0LkZtCaBJhs5uZaE2g4YAPpKv1ePlR5IoyidV601v_KgVw3iGAgAY9bibtQYyyUHj2zhwhizpU503AP4q3__VoMa20nLX0Eto_bGRVikN8_EJ2Ts3p2kGz7c9Tcizi0F4iq2sxfAvuwJ-6hXWRCV9-y0rws"
-                    alt="ANH COFFEE heritage pack"
+                    src="/images/products/anh-coffee-trio-1600x2000.webp"
+                    alt="ANH COFFEE — A product of ORBIS"
                     fill
+                    sizes="(max-width: 1024px) 100vw, 440px"
                     className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     priority
                   />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/40 via-transparent to-transparent pointer-events-none" />
-              </div>
-              <div
-                data-reveal
-                style={{ "--hero-d": "1.1s" } as React.CSSProperties}
-                className="absolute -bottom-space-md -left-space-xs lg:-left-space-md bg-surface p-space-md rounded-lg shadow-[0_8px_24px_-4px_rgba(89,64,29,0.12)] w-[calc(100%-2rem)] max-w-[300px]"
-              >
-                <div className="flex items-center justify-between gap-space-sm mb-1">
-                  <Text as="span" scale="label-sm" className="text-primary uppercase tracking-[0.16em]">
-                    {dict.hero.badgeLabel}
-                  </Text>
-                  <Badge variant="secondary">{dict.hero.badgeTag}</Badge>
-                </div>
-                <Text as="p" scale="title-md" className="font-display text-on-surface leading-snug">
-                  {dict.hero.badgeTitle}
-                </Text>
               </div>
             </div>
           </div>
@@ -170,25 +173,18 @@ export default async function HomePage({
                   src="/images/terroir-farmer-1122x1402.jpg"
                   alt={dict.story.terroirText}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-              </div>
-              <div className="absolute -bottom-space-md -right-space-xs lg:-right-space-md bg-surface p-space-md rounded-lg shadow-[0_8px_24px_-4px_rgba(89,64,29,0.12)] max-w-[260px]">
-                <Text as="span" scale="label-sm" className="text-primary uppercase tracking-[0.16em] block mb-1">
-                  {dict.story.terroirLabel}
-                </Text>
-                <Text as="p" scale="body-sm" className="text-on-surface font-medium leading-snug">
-                  {dict.story.terroirText}
-                </Text>
               </div>
             </div>
 
             <div data-anim style={{ "--d": "0.15s" } as React.CSSProperties} className="lg:col-span-7 flex flex-col items-start lg:pl-space-xl mt-space-xl lg:mt-0">
-              <div className="inline-flex items-center gap-space-xs mb-space-xs">
-                <Icon name="leaf" className="w-4 h-4 text-primary" />
-                <Text as="span" scale="label-sm" className="text-primary font-bold">
+              <div className="inline-flex items-center gap-2 mb-space-xs">
+                <Icon name="terroir" className="w-4 h-4 text-primary" />
+                <span className="font-sans text-[12px] font-semibold uppercase tracking-[0.06em] text-primary">
                   {dict.story.eyebrow}
-                </Text>
+                </span>
               </div>
               <Text as="h2" scale="headline-lg" className="text-on-surface mb-space-lg leading-tight">
                 {dict.story.title}
@@ -198,13 +194,21 @@ export default async function HomePage({
                   <p key={p.slice(0, 20)}>{p}</p>
                 ))}
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md w-full mt-space-xl bg-surface/50 rounded-lg p-space-md shadow-sm">
-                {dict.story.features.map((feature) => (
-                  <div key={feature.title} className="p-space-sm">
-                    <Text as="span" scale="title-lg" className="text-on-surface block mb-1 font-bold">
-                      {feature.title}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-space-lg sm:gap-y-0 w-full mt-space-xl">
+                {dict.story.features.map((feature, index) => (
+                  <div
+                    key={feature.title}
+                    className={`relative pt-space-lg pr-space-lg pb-1 ${index > 0 ? "sm:pl-space-lg sm:border-l sm:border-outline-variant/40" : ""}`}
+                  >
+                    <span className="absolute top-0 inset-x-0 h-px bg-outline-variant/40" aria-hidden="true" />
+                    <span
+                      className={`absolute -top-px left-0 h-[3px] w-11 bg-primary-container ${index > 0 ? "sm:left-space-lg" : ""}`}
+                      aria-hidden="true"
+                    />
+                    <Text as="h3" scale="headline-sm" className="font-display text-on-surface">
+                      {renderFeatureTitle(feature.title)}
                     </Text>
-                    <Text as="p" scale="body-sm" className="text-on-surface-variant">
+                    <Text as="p" scale="body-sm" className="mt-space-sm text-on-surface-variant">
                       {feature.description}
                     </Text>
                   </div>
@@ -279,7 +283,7 @@ export default async function HomePage({
                     </Text>
                     <Icon name={processIcons[step.icon]} className="w-6 h-6 text-primary" />
                   </div>
-                  <Text as="h3" scale="title-lg" className="text-on-surface mb-space-xs">
+                  <Text as="h3" scale="title-lg" className="font-display text-on-surface mb-space-xs">
                     {step.title}
                   </Text>
                   <Text as="p" scale="body-sm" className="text-on-surface-variant">

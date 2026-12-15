@@ -1,0 +1,265 @@
+{
+  "slug": "ca-phe-culi",
+  "name": {
+    "vi": "Cà phê Culi",
+    "en": "Culi Coffee"
+  },
+  "subtitle": {
+    "vi": "Hạt nhỏ, hương vị đậm đà và cô đọng",
+    "en": "Small bean, bold and concentrated flavor"
+  },
+  "pills": [
+    {
+      "vi": "Peaberry",
+      "en": "Peaberry"
+    },
+    {
+      "vi": "Xuất xứ Việt Nam",
+      "en": "Origin: Vietnam"
+    }
+  ],
+  "intro": [
+    {
+      "vi": "Trên cùng một cành cà phê, phần lớn quả chứa hai nhân dẹt úp vào nhau. Nhưng có những quả chỉ phát triển một nhân duy nhất, tròn đầy như viên bi nhỏ. Đó chính là Culi (còn gọi là Peaberry), loại hạt hiếm chiếm chỉ khoảng 5 đến 10% sản lượng mỗi vụ mùa, được những người sành cà phê đặc biệt yêu thích.",
+      "en": "On a single coffee branch, most cherries hold two flat beans facing each other. But some develop just one bean, round and full like a tiny marble. This is Culi (also known as Peaberry), a rare bean that makes up only about 5 to 10% of each harvest and is especially loved by coffee connoisseurs."
+    }
+  ],
+  "fact": {
+    "value": "5–10%",
+    "text": {
+      "vi": "Culi chỉ chiếm khoảng 5 đến 10% sản lượng mỗi vụ mùa.",
+      "en": "Culi makes up only about 5 to 10% of each harvest."
+    }
+  },
+  "flavor": [
+    {
+      "label": {
+        "vi": "Hương thơm",
+        "en": "Aroma"
+      },
+      "text": {
+        "vi": "Nồng, ấm, đậm mùi cacao và hạt rang.",
+        "en": "Intense and warm, with strong cocoa and roasted-bean aromas."
+      }
+    },
+    {
+      "label": {
+        "vi": "Vị đắng",
+        "en": "Bitterness"
+      },
+      "text": {
+        "vi": "Đậm, sâu, rõ nét nhưng gọn.",
+        "en": "Bold, deep and defined, yet clean."
+      }
+    },
+    {
+      "label": {
+        "vi": "Thể chất (body)",
+        "en": "Body"
+      },
+      "text": {
+        "vi": "Dày, tròn vị, tạo cảm giác đậm đà khi thưởng thức.",
+        "en": "Thick and well-rounded, giving a rich sensation with every sip."
+      }
+    },
+    {
+      "label": {
+        "vi": "Hậu vị",
+        "en": "Aftertaste"
+      },
+      "text": {
+        "vi": "Kéo dài, lưu lại dư vị đặc trưng của cà phê rang, ngọt hậu nhẹ nhàng.",
+        "en": "Long-lasting, leaving the signature aftertaste of roasted coffee with a gentle sweet finish."
+      }
+    }
+  ],
+  "explain": {
+    "title": {
+      "vi": "Culi là gì?",
+      "en": "What is Culi?"
+    },
+    "text": [
+      {
+        "vi": "Culi là hạt cà phê đột biến tự nhiên, khi quả chỉ có một nhân thay vì hai. Vì không bị chen ép bởi nhân còn lại, hạt Culi có hình tròn, nhỏ gọn và đặc hơn.",
+        "en": "Culi is a naturally occurring mutation in which the cherry holds one bean instead of two. Because it isn't squeezed by a second bean, a Culi bean is round, compact and denser."
+      },
+      {
+        "vi": "Culi có thể xuất hiện ở cả Arabica lẫn Robusta, nhưng ở Việt Nam, Culi Robusta Đắk Lắk là loại phổ biến nhất.",
+        "en": "Culi can occur in both Arabica and Robusta, but in Vietnam, Dak Lak Robusta Culi is the most common."
+      }
+    ]
+  },
+  "why": {
+    "title": {
+      "vi": "Dành cho người yêu thích sự khác biệt",
+      "en": "For those who love something different"
+    },
+    "text": [],
+    "items": [
+      {
+        "vi": "Culi không chỉ gây ấn tượng bởi hình dáng hạt đặc biệt mà còn bởi cá tính hương vị riêng. Mỗi tách cà phê là sự kết hợp giữa hương thơm nồng nàn, vị đậm đà và hậu vị lưu luyến.",
+        "en": "Culi impresses not only with its unusual shape but also with its own flavor personality. Every cup combines a rich aroma, a bold taste and a lingering aftertaste."
+      },
+      {
+        "vi": "Nếu bạn yêu thích một tách cà phê có cá tính mạnh mẽ và muốn khám phá thêm những nét độc đáo của cà phê Việt Nam, Culi chính là lựa chọn đáng trải nghiệm.",
+        "en": "If you love a coffee with strong character and want to discover more of what makes Vietnamese coffee unique, Culi is well worth trying."
+      }
+    ]
+  },
+  "brews": [
+    {
+      "icon": "phin",
+      "method": {
+        "vi": "Phin",
+        "en": "Phin filter"
+      },
+      "note": {
+        "vi": "Đậm, thơm, chuẩn vị cà phê truyền thống",
+        "en": "Bold, fragrant, true traditional coffee flavor"
+      }
+    },
+    {
+      "icon": "iced",
+      "method": {
+        "vi": "Cà phê sữa đá",
+        "en": "Iced milk coffee"
+      },
+      "note": {
+        "vi": "Béo, đậm, hậu ngọt",
+        "en": "Creamy, bold, sweet finish"
+      }
+    },
+    {
+      "icon": "espresso",
+      "method": {
+        "vi": "Espresso",
+        "en": "Espresso"
+      },
+      "note": {
+        "vi": "Crema dày, vị mạnh, cô đọng",
+        "en": "Thick crema, strong and concentrated"
+      }
+    },
+    {
+      "icon": "moka",
+      "method": {
+        "vi": "Moka pot",
+        "en": "Moka pot"
+      },
+      "note": {
+        "vi": "Nồng, đậm, giàu năng lượng",
+        "en": "Intense, bold and energizing"
+      }
+    }
+  ],
+  "specs": [
+    {
+      "label": {
+        "vi": "Tên sản phẩm",
+        "en": "Product name"
+      },
+      "value": {
+        "vi": "Cà phê Culi",
+        "en": "Culi Coffee"
+      }
+    },
+    {
+      "label": {
+        "vi": "Tên gọi khác",
+        "en": "Also known as"
+      },
+      "value": {
+        "vi": "Peaberry",
+        "en": "Peaberry"
+      }
+    },
+    {
+      "label": {
+        "vi": "Xuất xứ",
+        "en": "Origin"
+      },
+      "value": {
+        "vi": "Việt Nam",
+        "en": "Vietnam"
+      }
+    },
+    {
+      "label": {
+        "vi": "Đặc điểm",
+        "en": "Characteristics"
+      },
+      "value": {
+        "vi": "Hạt một nhân, hình dáng tròn",
+        "en": "Single-bean cherry, round shape"
+      }
+    },
+    {
+      "label": {
+        "vi": "Hương vị",
+        "en": "Flavor"
+      },
+      "value": {
+        "vi": "Đậm đà, cacao, chocolate",
+        "en": "Rich, cocoa, chocolate"
+      }
+    },
+    {
+      "label": {
+        "vi": "Quy cách",
+        "en": "Package sizes"
+      },
+      "value": {
+        "vi": "100g / 250g / 500g / 1kg",
+        "en": "100g / 250g / 500g / 1kg"
+      }
+    },
+    {
+      "label": {
+        "vi": "Hình thức",
+        "en": "Form"
+      },
+      "value": {
+        "vi": "Nguyên hạt hoặc xay theo yêu cầu",
+        "en": "Whole bean or ground to order"
+      }
+    }
+  ],
+  "sizes": [
+    "100g",
+    "250g",
+    "500g",
+    "1kg"
+  ],
+  "forms": [
+    "Nguyên hạt",
+    "Xay theo yêu cầu"
+  ],
+  "closing": {
+    "vi": "Nếu bạn yêu thích một tách cà phê có cá tính mạnh mẽ và muốn khám phá thêm những nét độc đáo của cà phê Việt Nam, Culi chính là lựa chọn đáng trải nghiệm.",
+    "en": "If you love a coffee with strong character and want to discover more of what makes Vietnamese coffee unique, Culi is well worth trying."
+  },
+  "phone": "0987892090",
+  "images": [
+    {
+      "src": "/images/products/anh-coffee-front-1600x2000.webp",
+      "alt": {
+        "vi": "Mặt trước túi",
+        "en": "Front of the bag"
+      }
+    },
+    {
+      "src": "/images/products/anh-coffee-back-1600x2000.webp",
+      "alt": {
+        "vi": "Mặt sau túi — thông tin sản phẩm",
+        "en": "Back of the bag — product information"
+      }
+    },
+    {
+      "src": "/images/products/anh-coffee-trio-1600x2000.webp",
+      "alt": {
+        "vi": "Túi nhìn từ các góc",
+        "en": "The bag from different angles"
+      }
+    }
+  ]
+}

@@ -1,13 +1,22 @@
 "use client";
 
-import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ProductCard from "@/components/ProductCard";
 import type { Product } from "@/content/products";
 import type { Locale } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
 
+const DURATION = 4500;
+
+/**
+ * Desktop/tablet (md+): plain 3-col grid, same as before — the catalog is a
+ * fixed set of 3 items, nothing to scroll through there.
+ *
+ * Narrow screens (below md, where the grid would otherwise stack to 1
+ * column): a horizontal scroll-snap strip that auto-advances every few
+ * seconds, pauses on hover/touch/focus and tab-hidden, and respects
+ * prefers-reduced-motion — same autoplay/pause conventions as
+ * ProductGallery.tsx's crossfade carousel on the product detail page.
+ */
 export default function ProductCarousel({
   products,
   locale,
@@ -17,62 +26,119 @@ export default function ProductCarousel({
   locale: Locale;
   viewDetailLabel: string;
 }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, align: "start", duration: 20 },
-    [Autoplay({ delay: 2200, stopOnInteraction: false, stopOnMouseEnter: true })]
-  );
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pausedRef = useRef(false);
+  const scheduleRef = useRef<() => void>(() => {});
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
-    if (!emblaApi) return;
-    emblaApi.on("select", onSelect);
-    emblaApi.on("reInit", onSelect);
-  }, [emblaApi, onSelect]);
+    const track = trackRef.current;
+    if (!track) return;
 
-  const scrollTo = useCallback(
-    (index: number) => emblaApi?.scrollTo(index),
-    [emblaApi]
-  );
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const narrow = window.matchMedia("(max-width: 767px)");
+
+    function scrollToIndex(index: number) {
+      const child = track!.children[index] as HTMLElement | undefined;
+      if (!child) return;
+      track!.scrollTo({ left: child.offsetLeft, behavior: "smooth" });
+    }
+
+    function schedule() {
+      if (timerRef.current) clearTimeout(timerRef.current);
+      if (reduced || pausedRef.current || document.hidden || !narrow.matches) return;
+      timerRef.current = setTimeout(() => {
+        setActive((i) => {
+          const next = (i + 1) % products.length;
+          scrollToIndex(next);
+          return next;
+        });
+      }, DURATION);
+    }
+    scheduleRef.current = schedule;
+
+    schedule();
+
+    function onVisibilityChange() {
+      if (document.hidden) {
+        if (timerRef.current) clearTimeout(timerRef.current);
+      } else {
+        schedule();
+      }
+    }
+    function onNarrowChange() {
+      schedule();
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    narrow.addEventListener("change", onNarrowChange);
+
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      narrow.removeEventListener("change", onNarrowChange);
+    };
+  }, [active, products.length]);
+
+  function pause() {
+    pausedRef.current = true;
+    if (timerRef.current) clearTimeout(timerRef.current);
+  }
+
+  function resume() {
+    pausedRef.current = false;
+    scheduleRef.current();
+  }
+
+  function goTo(index: number) {
+    const child = trackRef.current?.children[index] as HTMLElement | undefined;
+    if (!child || !trackRef.current) return;
+    trackRef.current.scrollTo({ left: child.offsetLeft, behavior: "smooth" });
+    setActive(index);
+  }
 
   return (
     <div>
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex -ml-gutter-desktop">
-          {products.map((product) => (
-            <div
-              key={product.slug}
-              className="flex-[0_0_100%] md:flex-[0_0_33.3333%] min-w-0 pl-gutter-desktop"
-            >
-              <ProductCard
-                product={product}
-                locale={locale}
-                viewDetailLabel={viewDetailLabel}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex justify-center gap-space-sm mt-space-xl">
-        {products.map((product, index) => (
-          <button
+      <div
+        ref={trackRef}
+        onMouseEnter={pause}
+        onMouseLeave={resume}
+        onFocus={pause}
+        onBlur={resume}
+        onTouchStart={pause}
+        className="flex md:grid md:grid-cols-3 gap-gutter-desktop overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {products.map((product) => (
+          <div
             key={product.slug}
-            type="button"
-            aria-label={`${index + 1}`}
-            onClick={() => scrollTo(index)}
-            className={cn(
-              "h-1.5 rounded-full transition-all duration-300",
-              index === selectedIndex
-                ? "w-6 bg-primary"
-                : "w-1.5 bg-outline-variant hover:bg-outline"
-            )}
-          />
+            className="shrink-0 basis-full md:basis-auto snap-start"
+          >
+            <ProductCard
+              product={product}
+              locale={locale}
+              viewDetailLabel={viewDetailLabel}
+            />
+          </div>
         ))}
       </div>
+
+      {products.length > 1 && (
+        <div className="flex md:hidden justify-center gap-space-xs mt-space-md" role="tablist" aria-label={viewDetailLabel}>
+          {products.map((product, index) => (
+            <button
+              key={product.slug}
+              type="button"
+              role="tab"
+              aria-selected={index === active}
+              aria-label={product.name}
+              onClick={() => goTo(index)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                index === active ? "w-6 bg-primary" : "w-1.5 bg-outline-variant"
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

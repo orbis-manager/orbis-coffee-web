@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetail from "@/components/ProductDetail";
 import { getDict } from "@/content/dictionary";
-import { products } from "@/content/products";
+import { getProduct, getProducts, productsSource } from "@/content/products";
 import { isLocale, locales } from "@/lib/i18n";
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => products.map((product) => ({ locale, slug: product.slug })));
+  return locales.flatMap((locale) => productsSource.map((product) => ({ locale, slug: product.slug })));
 }
 
 export async function generateMetadata({
@@ -16,13 +16,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
-  const product = products.find((item) => item.slug === slug);
+  const product = getProduct(slug, locale);
   if (!product) return {};
 
   return {
-    title: `${product.name[locale]} | ANH COFFEE`,
-    description: product.description[locale],
-    openGraph: { title: product.name[locale], description: product.description[locale], images: [product.image] },
+    title: `${product.name} | ANH COFFEE`,
+    description: product.subtitle,
+    openGraph: {
+      title: product.name,
+      description: product.subtitle,
+      images: product.images[0] ? [product.images[0].src] : [],
+    },
   };
 }
 
@@ -33,10 +37,10 @@ export default async function ProductDetailPage({
 }) {
   const { locale: localeParam, slug } = await params;
   if (!isLocale(localeParam)) notFound();
-  const product = products.find((item) => item.slug === slug);
+  const product = getProduct(slug, localeParam);
   if (!product) notFound();
 
-  const relatedProducts = products.filter((item) => item.slug !== product.slug).slice(0, 3);
+  const relatedProducts = getProducts(localeParam).filter((item) => item.slug !== product.slug).slice(0, 3);
   const dict = getDict(localeParam);
 
   return <ProductDetail product={product} relatedProducts={relatedProducts} locale={localeParam} viewDetailLabel={dict.products.viewDetail} />;
