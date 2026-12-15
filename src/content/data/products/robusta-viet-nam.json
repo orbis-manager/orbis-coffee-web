@@ -1,0 +1,284 @@
+{
+  "slug": "robusta-viet-nam",
+  "name": {
+    "vi": "Robusta Việt Nam",
+    "en": "Vietnamese Robusta"
+  },
+  "subtitle": {
+    "vi": "Đậm đà bản sắc cà phê Việt",
+    "en": "Bold, authentic Vietnamese coffee"
+  },
+  "tagline": {
+    "vi": "Mạnh mẽ trong hương vị – Đậm đà trong từng giọt cà phê.",
+    "en": "Powerful in flavor, rich in every drop."
+  },
+  "pills": [
+    {
+      "vi": "Robusta",
+      "en": "Robusta"
+    },
+    {
+      "vi": "Xuất xứ Việt Nam",
+      "en": "Origin: Vietnam"
+    },
+    {
+      "vi": "Rang mộc",
+      "en": "Pure roast"
+    }
+  ],
+  "intro": [
+    {
+      "vi": "Việt Nam là một trong những quốc gia sản xuất cà phê Robusta hàng đầu thế giới. Được trồng chủ yếu tại vùng Đắk Lắk với điều kiện khí hậu và thổ nhưỡng thuận lợi, Robusta Việt Nam nổi bật với hương vị đậm mạnh, thể chất dày và hàm lượng caffeine tự nhiên tương đối cao.",
+      "en": "Vietnam is one of the world's leading Robusta coffee producers. Grown mainly in Dak Lak, where the climate and soil are ideal, Vietnamese Robusta stands out for its bold flavor, thick body and relatively high natural caffeine content."
+    }
+  ],
+  "fact": {
+    "value": "Đắk Lắk",
+    "text": {
+      "vi": "Vùng trồng Robusta chủ yếu của Việt Nam, với điều kiện khí hậu và thổ nhưỡng thuận lợi.",
+      "en": "Vietnam's main Robusta-growing region, with a favorable climate and soil."
+    }
+  },
+  "flavor": [
+    {
+      "label": {
+        "vi": "Hương thơm",
+        "en": "Aroma"
+      },
+      "text": {
+        "vi": "Nồng nàn, nổi bật với hương cacao, chocolate và các nốt hạt rang.",
+        "en": "Rich and intense, with notes of cocoa, chocolate and roasted nuts."
+      }
+    },
+    {
+      "label": {
+        "vi": "Vị đắng",
+        "en": "Bitterness"
+      },
+      "text": {
+        "vi": "Rõ, mạnh mẽ, đặc trưng của cà phê truyền thống.",
+        "en": "Distinct and strong, characteristic of traditional coffee."
+      }
+    },
+    {
+      "label": {
+        "vi": "Vị chua",
+        "en": "Acidity"
+      },
+      "text": {
+        "vi": "Rất nhẹ, gần như không có.",
+        "en": "Very low, almost absent."
+      }
+    },
+    {
+      "label": {
+        "vi": "Thể chất (body)",
+        "en": "Body"
+      },
+      "text": {
+        "vi": "Dày, đậm.",
+        "en": "Thick and full."
+      }
+    },
+    {
+      "label": {
+        "vi": "Hậu vị",
+        "en": "Aftertaste"
+      },
+      "text": {
+        "vi": "Kéo dài, đậm đà và có thể lưu lại vị ngọt nhẹ.",
+        "en": "Long and bold, with a possible lingering light sweetness."
+      }
+    }
+  ],
+  "why": {
+    "title": {
+      "vi": "Điều gì làm nên sức hấp dẫn của Robusta?",
+      "en": "What makes Robusta so appealing?"
+    },
+    "text": [
+      {
+        "vi": "Tại Anh Coffee, chúng tôi lựa chọn những hạt Robusta chất lượng, chú trọng quá trình rang để giữ trọn nét đặc trưng của cà phê Việt Nam, mang đến trải nghiệm thưởng thức đậm đà và tròn vị.",
+        "en": "At Anh Coffee, we select quality Robusta beans and pay close attention to the roasting process to preserve the true character of Vietnamese coffee, delivering a bold, well-rounded experience."
+      }
+    ],
+    "items": [
+      {
+        "vi": "Nguồn gốc từ vùng trồng cà phê Đắk Lắk, Việt Nam.",
+        "en": "Sourced from the Dak Lak coffee-growing region of Vietnam."
+      },
+      {
+        "vi": "Hương vị đậm đà, phù hợp với gu thưởng thức cà phê truyền thống.",
+        "en": "A bold flavor that suits traditional coffee tastes."
+      },
+      {
+        "vi": "Hàm lượng caffeine tự nhiên tương đối cao.",
+        "en": "Relatively high natural caffeine content."
+      },
+      {
+        "vi": "Lớp crema hấp dẫn khi pha Espresso.",
+        "en": "A beautiful crema when brewed as espresso."
+      },
+      {
+        "vi": "Thích hợp pha phin, Espresso, cà phê sữa đá và nhiều công thức pha chế khác.",
+        "en": "Great for phin brewing, espresso, iced milk coffee and many other recipes."
+      }
+    ]
+  },
+  "brews": [
+    {
+      "icon": "phin",
+      "method": {
+        "vi": "Phin",
+        "en": "Phin filter"
+      },
+      "note": {
+        "vi": "Chuẩn vị truyền thống, đậm và thơm",
+        "en": "Authentic traditional taste, bold and fragrant"
+      }
+    },
+    {
+      "icon": "iced",
+      "method": {
+        "vi": "Cà phê sữa đá",
+        "en": "Iced milk coffee"
+      },
+      "note": {
+        "vi": "Béo ngậy, đậm đà, dễ uống",
+        "en": "Creamy, rich and easy to drink"
+      }
+    },
+    {
+      "icon": "espresso",
+      "method": {
+        "vi": "Espresso",
+        "en": "Espresso"
+      },
+      "note": {
+        "vi": "Crema dày, vị mạnh, hậu sâu",
+        "en": "Thick crema, strong flavor, deep finish"
+      }
+    },
+    {
+      "icon": "moka",
+      "method": {
+        "vi": "Moka pot",
+        "en": "Moka pot"
+      },
+      "note": {
+        "vi": "Đậm, nồng, đúng kiểu cà phê kiểu Ý",
+        "en": "Bold and intense, true Italian-style coffee"
+      }
+    }
+  ],
+  "specs": [
+    {
+      "label": {
+        "vi": "Tên sản phẩm",
+        "en": "Product name"
+      },
+      "value": {
+        "vi": "Robusta Việt Nam",
+        "en": "Vietnamese Robusta"
+      }
+    },
+    {
+      "label": {
+        "vi": "Xuất xứ",
+        "en": "Origin"
+      },
+      "value": {
+        "vi": "Việt Nam",
+        "en": "Vietnam"
+      }
+    },
+    {
+      "label": {
+        "vi": "Giống cà phê",
+        "en": "Coffee variety"
+      },
+      "value": {
+        "vi": "Robusta",
+        "en": "Robusta"
+      }
+    },
+    {
+      "label": {
+        "vi": "Phương pháp rang",
+        "en": "Roasting method"
+      },
+      "value": {
+        "vi": "Rang mộc",
+        "en": "Pure roast"
+      }
+    },
+    {
+      "label": {
+        "vi": "Hương vị",
+        "en": "Flavor"
+      },
+      "value": {
+        "vi": "Đậm đắng, cacao, chocolate",
+        "en": "Bold and bitter, cocoa, chocolate"
+      }
+    },
+    {
+      "label": {
+        "vi": "Quy cách",
+        "en": "Package sizes"
+      },
+      "value": {
+        "vi": "100g / 250g / 500g / 1kg",
+        "en": "100g / 250g / 500g / 1kg"
+      }
+    },
+    {
+      "label": {
+        "vi": "Hình thức",
+        "en": "Form"
+      },
+      "value": {
+        "vi": "Nguyên hạt hoặc xay theo yêu cầu",
+        "en": "Whole bean or ground to order"
+      }
+    }
+  ],
+  "sizes": [
+    "100g",
+    "250g",
+    "500g",
+    "1kg"
+  ],
+  "forms": [
+    "Nguyên hạt",
+    "Xay theo yêu cầu"
+  ],
+  "closing": {
+    "vi": "Từ ly phin đậm và thơm đến ly cà phê sữa đá béo ngậy, Robusta Việt Nam mang trọn vị cà phê truyền thống vào mỗi ngày của bạn.",
+    "en": "From a bold, fragrant phin to a creamy iced milk coffee, Vietnamese Robusta brings the full taste of traditional coffee to your every day."
+  },
+  "phone": "0987892090",
+  "images": [
+    {
+      "src": "/images/products/anh-coffee-front-1600x2000.webp",
+      "alt": {
+        "vi": "Mặt trước túi",
+        "en": "Front of the bag"
+      }
+    },
+    {
+      "src": "/images/products/anh-coffee-back-1600x2000.webp",
+      "alt": {
+        "vi": "Mặt sau túi — thông tin sản phẩm",
+        "en": "Back of the bag — product information"
+      }
+    },
+    {
+      "src": "/images/products/anh-coffee-trio-1600x2000.webp",
+      "alt": {
+        "vi": "Túi nhìn từ các góc",
+        "en": "The bag from different angles"
+      }
+    }
+  ]
+}

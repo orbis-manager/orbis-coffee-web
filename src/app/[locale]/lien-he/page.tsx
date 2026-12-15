@@ -15,9 +15,9 @@ const copy = {
     titleLead: "Hãy cùng bắt đầu ", titleAccent: "cuộc trò chuyện.",
     intro: "Bạn muốn tìm hiểu về cà phê theo vùng trồng, đặt hàng riêng hay trao đổi cơ hội hợp tác? ANH COFFEE luôn sẵn lòng lắng nghe.",
     atelier: "ANH COFFEE Atelier", contactTitle: "Thông tin liên hệ",
-    brandLabel: "Thương hiệu", brand: "ANH COFFEE — Vietnamese Terroir",
-    emailLabel: "Email", phoneLabel: "Điện thoại", addressLabel: "Atelier & Flagship",
-    hoursLabel: "Giờ đón khách", hours: "Thứ Hai – Chủ Nhật: 08:00 – 20:00",
+    brandLabel: "Thương hiệu", brand: "ANH COFFEE",
+    emailLabel: "Email", phoneLabel: "Điện thoại", addressLabel: "Địa chỉ",
+    shippingLabel: "Giao hàng", shipping: "Giao hàng toàn quốc và quốc tế",
     mapEyebrow: "Ghé thăm Atelier", mapTitle: "Tìm ANH COFFEE tại Sài Gòn",
     mapDescription: "Atelier tọa lạc trên đường Đồng Khởi, trung tâm Quận 1, Thành phố Hồ Chí Minh.",
     directions: "Chỉ đường", openMap: "Mở bản đồ",
@@ -29,9 +29,9 @@ const copy = {
     titleLead: "Let’s start ", titleAccent: "a conversation.",
     intro: "Curious about our coffee origins, looking to arrange an order, or exploring a partnership? The ANH COFFEE team would be glad to hear from you.",
     atelier: "ANH COFFEE Atelier", contactTitle: "Contact information",
-    brandLabel: "Brand", brand: "ANH COFFEE — Vietnamese Terroir",
-    emailLabel: "Email", phoneLabel: "Telephone", addressLabel: "Atelier & Flagship",
-    hoursLabel: "Reception hours", hours: "Monday – Sunday: 08:00 – 20:00 ICT",
+    brandLabel: "Brand", brand: "ANH COFFEE",
+    emailLabel: "Email", phoneLabel: "Telephone", addressLabel: "Address",
+    shippingLabel: "Shipping", shipping: "Nationwide and international shipping",
     mapEyebrow: "Visit the atelier", mapTitle: "Find ANH COFFEE in Saigon",
     mapDescription: "Our atelier is located on Đồng Khởi Street in the heart of District 1, Ho Chi Minh City.",
     directions: "Get directions", openMap: "Open map",
@@ -43,16 +43,19 @@ const copy = {
 const socialLinks: { name: SocialName; label: string; handle: Record<Locale, string>; href: string; hidden?: boolean }[] = [
   { name: "facebook", label: "Facebook", handle: { vi: "ANH COFFEE", en: "ANH COFFEE" }, href: "https://www.facebook.com/profile.php?id=61596190678510" },
   { name: "instagram", label: "Instagram", handle: { vi: "@orbiscoffee", en: "@orbiscoffee" }, href: "https://instagram.com/orbiscoffee", hidden: true },
-  { name: "tiktok", label: "TikTok", handle: { vi: "@orbiscoffee", en: "@orbiscoffee" }, href: "https://tiktok.com/@orbiscoffee", hidden: true },
-  { name: "zalo", label: "Zalo OA", handle: { vi: "Nhắn tin tư vấn", en: "Chat with us" }, href: "https://zalo.me/orbiscoffee", hidden: true },
+  { name: "tiktok", label: "TikTok", handle: { vi: "@anhcoffee", en: "@anhcoffee" }, href: "https://www.tiktok.com/@anhcoffee8" },
+  { name: "zalo", label: "Zalo", handle: { vi: "0987 892 090", en: "0987 892 090" }, href: "https://zalo.me/0987892090" },
 ];
 
-const contactDetails: { icon: IconName; key: "brand" | "email" | "phone" | "address" | "hours" }[] = [
+// Hidden until we have a confirmed physical address — re-enable by flipping this to true.
+const SHOW_MAP = false;
+
+const contactDetails: { icon: IconName; key: "brand" | "email" | "phone" | "address" | "shipping" }[] = [
   { icon: "storefront", key: "brand" },
   { icon: "mail", key: "email" },
   { icon: "phone", key: "phone" },
   { icon: "mapPin", key: "address" },
-  { icon: "clock", key: "hours" },
+  { icon: "globe", key: "shipping" },
 ];
 
 export async function generateMetadata({
@@ -88,14 +91,14 @@ export default async function ContactPage({
     email: dict.footer.email,
     phone: dict.footer.phone,
     address: dict.footer.address,
-    hours: labels.hours,
+    shipping: labels.shipping,
   };
   const detailTitles: Record<(typeof contactDetails)[number]["key"], string> = {
     brand: labels.brandLabel,
     email: labels.emailLabel,
     phone: labels.phoneLabel,
     address: labels.addressLabel,
-    hours: labels.hoursLabel,
+    shipping: labels.shippingLabel,
   };
 
   return (
@@ -141,7 +144,7 @@ export default async function ContactPage({
                         <dt className="font-sans text-label-sm uppercase tracking-[0.1em] text-secondary">{detailTitles[key]}</dt>
                         <dd className="mt-0.5 font-sans text-body-sm text-on-surface-variant leading-relaxed">
                           {key === "email" ? <a href={`mailto:${value}`} className="font-semibold text-primary hover:text-secondary transition-colors">{value}</a>
-                            : key === "phone" ? <a href="tel:+842838226868" className="font-semibold text-on-surface hover:text-primary transition-colors">{value}</a>
+                            : key === "phone" ? <a href={`tel:${value.replace(/[^+\d]/g, "")}`} className="font-semibold text-on-surface hover:text-primary transition-colors">{value}</a>
                               : value}
                         </dd>
                       </div>
@@ -182,44 +185,46 @@ export default async function ContactPage({
         </div>
       </section>
 
-      <section className="w-full max-w-[1200px] mx-auto px-margin md:px-margin-tablet lg:px-gutter-desktop pb-space-3xl">
-        <div data-anim className="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
-          <div className="flex flex-col gap-space-xs">
-            <div className="inline-flex items-center gap-space-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              <Text as="span" scale="label-sm" className="text-primary uppercase tracking-[0.2em]">{labels.mapEyebrow}</Text>
-            </div>
-            <Text as="h2" scale="headline-md" className="text-on-surface">{labels.mapTitle}</Text>
-            <Text as="p" scale="body-md" className="text-on-surface-variant max-w-xl">{labels.mapDescription}</Text>
-          </div>
-          <Button href={mapUrl} target="_blank" rel="noopener noreferrer" variant="ghost" size="md">
-            {labels.directions}<Icon name="arrowUpRight" className="w-4 h-4" />
-          </Button>
-        </div>
-
-        <div data-anim style={{ "--d": "0.1s" } as React.CSSProperties} className="relative h-[360px] md:h-[420px] rounded-xl overflow-hidden shadow-md bg-surface-container">
-          <iframe
-            title={labels.mapTitle}
-            src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="absolute inset-0 w-full h-full border-0"
-          />
-          <div className="absolute bottom-space-md left-space-md right-space-md md:right-auto md:max-w-md bg-surface-container-lowest/95 backdrop-blur-md p-space-md md:p-space-lg rounded-lg shadow-xl pointer-events-none">
-            <div className="flex items-start justify-between gap-space-md">
-              <div>
-                <Text as="span" scale="label-sm" className="text-primary uppercase tracking-[0.16em]">{labels.atelier}</Text>
-                <Text as="h3" scale="title-lg" className="text-on-surface mt-space-xs">ANH COFFEE — Đồng Khởi</Text>
+      {SHOW_MAP && (
+        <section className="w-full max-w-[1200px] mx-auto px-margin md:px-margin-tablet lg:px-gutter-desktop pb-space-3xl">
+          <div data-anim className="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+            <div className="flex flex-col gap-space-xs">
+              <div className="inline-flex items-center gap-space-xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                <Text as="span" scale="label-sm" className="text-primary uppercase tracking-[0.2em]">{labels.mapEyebrow}</Text>
               </div>
-              <Icon name="mapPin" className="w-7 h-7 text-primary shrink-0" />
+              <Text as="h2" scale="headline-md" className="text-on-surface">{labels.mapTitle}</Text>
+              <Text as="p" scale="body-md" className="text-on-surface-variant max-w-xl">{labels.mapDescription}</Text>
             </div>
-            <Text as="p" scale="body-sm" className="text-on-surface-variant mt-space-xs">{dict.footer.address}</Text>
-            <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="pointer-events-auto mt-space-sm inline-flex items-center gap-space-xs font-sans text-label-sm uppercase tracking-wider font-semibold text-primary hover:text-secondary">
-              {labels.openMap}<Icon name="arrowUpRight" className="w-4 h-4" />
-            </a>
+            <Button href={mapUrl} target="_blank" rel="noopener noreferrer" variant="ghost" size="md">
+              {labels.directions}<Icon name="arrowUpRight" className="w-4 h-4" />
+            </Button>
           </div>
-        </div>
-      </section>
+
+          <div data-anim style={{ "--d": "0.1s" } as React.CSSProperties} className="relative h-[360px] md:h-[420px] rounded-xl overflow-hidden shadow-md bg-surface-container">
+            <iframe
+              title={labels.mapTitle}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 w-full h-full border-0"
+            />
+            <div className="absolute bottom-space-md left-space-md right-space-md md:right-auto md:max-w-md bg-surface-container-lowest/95 backdrop-blur-md p-space-md md:p-space-lg rounded-lg shadow-xl pointer-events-none">
+              <div className="flex items-start justify-between gap-space-md">
+                <div>
+                  <Text as="span" scale="label-sm" className="text-primary uppercase tracking-[0.16em]">{labels.atelier}</Text>
+                  <Text as="h3" scale="title-lg" className="text-on-surface mt-space-xs">ANH COFFEE — Đồng Khởi</Text>
+                </div>
+                <Icon name="mapPin" className="w-7 h-7 text-primary shrink-0" />
+              </div>
+              <Text as="p" scale="body-sm" className="text-on-surface-variant mt-space-xs">{dict.footer.address}</Text>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="pointer-events-auto mt-space-sm inline-flex items-center gap-space-xs font-sans text-label-sm uppercase tracking-wider font-semibold text-primary hover:text-secondary">
+                {labels.openMap}<Icon name="arrowUpRight" className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

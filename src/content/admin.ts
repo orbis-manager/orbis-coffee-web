@@ -25,18 +25,18 @@ function toAdminProduct(product: Product): AdminProduct {
   return {
     slug,
     sku: "",
-    name: product.name.en,
-    category: product.category.en.replace(/\s*•\s*\d+\s*g/i, "").trim(),
-    weight: product.category.en.match(/\d+\s*g/i)?.[0] ?? "—",
-    price: product.price,
+    name: product.name,
+    category: product.pills[0] ?? "",
+    weight: product.sizes.join(" / "),
+    price: 0,
     stock: null,
     status: "Published",
-    image: product.image,
-    description: product.description.en,
+    image: product.images[0]?.src ?? "",
+    description: product.intro[0] ?? "",
     roast: "",
-    origin: product.badge.en,
+    origin: product.pills.find((pill) => pill !== product.pills[0]) ?? "",
     harvest: "",
-    notes: product.description.en.split(/[,;.]/).map((note) => note.trim()).filter(Boolean).slice(0, 4),
+    notes: product.flavor.map((item) => item.label),
   };
 }
 

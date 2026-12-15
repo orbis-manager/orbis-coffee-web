@@ -219,8 +219,7 @@ export default function MobileNav({
               <br />
               <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="font-semibold text-primary">
                 {phone}
-              </a>{" "}
-              · {locale === "vi" ? "Mở cửa 08:00–20:00" : "Open 08:00–20:00"}
+              </a>
             </p>
           </div>
         </div>,

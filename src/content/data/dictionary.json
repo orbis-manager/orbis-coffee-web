@@ -20,13 +20,19 @@
       "ctaPrimary": "Khám Phá Sản Phẩm",
       "ctaSecondary": "Câu Chuyện Của Chúng Tôi",
       "stats": [
-        { "value": "100%", "label": "Nguyên Chất Mộc" },
-        { "value": "1,500m", "label": "Độ Cao Cầu Đất" },
-        { "value": "Thủ công", "label": "Hái Tuyển 100%" }
-      ],
-      "badgeLabel": "Phiên Bản Giới Hạn",
-      "badgeTitle": "Whole Bean Heritage Pack",
-      "badgeTag": "Phiên Bản 340g"
+        {
+          "value": "100%",
+          "label": "Nguyên Chất Mộc"
+        },
+        {
+          "value": "1,500m",
+          "label": "Độ Cao Cầu Đất"
+        },
+        {
+          "value": "Thủ công",
+          "label": "Hái Tuyển 100%"
+        }
+      ]
     },
     "story": {
       "eyebrow": "Nguồn Gốc & Tâm Huyết",
@@ -35,7 +41,6 @@
         "Việt Nam sở hữu một nền văn hóa cà phê độc đáo và lâu đời bậc nhất thế giới, được nuôi dưỡng bởi các dải đất đỏ bazan màu mỡ trên cao nguyên miền Trung. Trong nhiều thập kỷ, vẻ đẹp hương thơm phong phú cùng vị ngọt tự nhiên của các giống cà phê quý thường bị ẩn sau lối rang đậm công nghiệp. ANH COFFEE ra đời với khát khao giải phóng trọn vẹn bản sắc nguyên bản của vùng đất trù phú này.",
         "Hợp tác trực tiếp với các nông hộ gắn bó qua nhiều thế hệ — những người chỉ tỉ mẩn hái từng quả chín mọng đỏ, chúng tôi cam kết canh tác dưới bóng râm bền vững cùng phương pháp lên men tự nhiên nghiêm ngặt. Trải qua quá trình rang mộc thủ công trong mẻ nhỏ, từng hạt cà phê giữ trọn hương hạt dẻ nướng, cacao đen thuần khiết, mật ong rừng cùng dư vị hoa quả chín mọng ngọt ngào."
       ],
-      "terroirLabel": "Terroir Identity",
       "terroirText": "Đất đỏ Buôn Ma Thuột & sương mây Đà Lạt.",
       "features": [
         {
@@ -96,13 +101,16 @@
     "footer": {
       "description": "Tôn vinh thổ nhưỡng trù phú của đất đỏ bazan Buôn Ma Thuột và cao nguyên sương mây Đà Lạt. Trải nghiệm tinh hoa của nghệ thuật rang mộc thủ công và sự thuần khiết nguyên bản trong từng giọt chiết xuất.",
       "exploreTitle": "Khám Phá",
-      "exploreLinks": ["Trang Chủ", "Bộ Sưu Tập Cà Phê", "Nghi Thức Pha Chế"],
-      "contactTitle": "Boutique & Liên Hệ",
-      "contactName": "ANH COFFEE Atelier & Flagship Salon",
-      "address": "68 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+      "exploreLinks": [
+        "Trang Chủ",
+        "Bộ Sưu Tập Cà Phê"
+      ],
+      "contactTitle": "Liên Hệ",
+      "contactName": "ANH COFFEE",
+      "address": "Thành phố Hồ Chí Minh, Việt Nam",
       "email": "coffeebyorbis@gmail.com",
-      "phone": "+84 (0) 28 3822 6868",
-      "copyright": "© 2025 ANH COFFEE. Tất cả quyền được bảo lưu.",
+      "phone": "(+84) 987 892 090",
+      "copyright": "© 2026 ANH COFFEE",
       "tagline": "Tinh Hoa Cà Phê Việt Nam"
     }
   },
@@ -127,13 +135,19 @@
       "ctaPrimary": "Explore Products",
       "ctaSecondary": "Our Story",
       "stats": [
-        { "value": "100%", "label": "Pure, Unblended" },
-        { "value": "1,500m", "label": "Cầu Đất Elevation" },
-        { "value": "Handpicked", "label": "100% Selective Harvest" }
-      ],
-      "badgeLabel": "Limited Edition",
-      "badgeTitle": "Whole Bean Heritage Pack",
-      "badgeTag": "340g Edition"
+        {
+          "value": "100%",
+          "label": "Pure, Unblended"
+        },
+        {
+          "value": "1,500m",
+          "label": "Cầu Đất Elevation"
+        },
+        {
+          "value": "Handpicked",
+          "label": "100% Selective Harvest"
+        }
+      ]
     },
     "story": {
       "eyebrow": "Origin & Dedication",
@@ -142,7 +156,6 @@
         "Vietnam holds one of the world's oldest and most distinctive coffee cultures, nurtured by the fertile red basalt soil of the Central Highlands. For decades, the rich aroma and natural sweetness of these prized varietals were often hidden behind heavy industrial roasting. ANH COFFEE was founded to fully unlock the authentic identity of this abundant land.",
         "Working directly with farming families across generations — who hand-pick only the ripest red cherries — we commit to sustainable shade-grown cultivation and strict natural fermentation methods. Roasted by hand in small batches, every bean retains notes of toasted hazelnut, pure dark cacao, wild honey, and a lingering sweet fruit finish."
       ],
-      "terroirLabel": "Terroir Identity",
       "terroirText": "Red soil of Buôn Ma Thuột & misty highlands of Đà Lạt.",
       "features": [
         {
@@ -203,13 +216,16 @@
     "footer": {
       "description": "Honoring the fertile red basalt soil of Buôn Ma Thuột and the misty highlands of Đà Lạt. Experience the artistry of hand roasting and authentic purity in every drop.",
       "exploreTitle": "Explore",
-      "exploreLinks": ["Home", "Coffee Collection", "Brewing Rituals"],
-      "contactTitle": "Boutique & Contact",
-      "contactName": "ANH COFFEE Atelier & Flagship Salon",
-      "address": "68 Dong Khoi, Ben Nghe Ward, District 1, Ho Chi Minh City",
+      "exploreLinks": [
+        "Home",
+        "Coffee Collection"
+      ],
+      "contactTitle": "Contact",
+      "contactName": "ANH COFFEE",
+      "address": "Ho Chi Minh City, Vietnam",
       "email": "coffeebyorbis@gmail.com",
-      "phone": "+84 (0) 28 3822 6868",
-      "copyright": "© 2025 ANH COFFEE. All rights reserved.",
+      "phone": "(+84) 987 892 090",
+      "copyright": "© 2026 ANH COFFEE",
       "tagline": "The Essence of Vietnamese Coffee"
     }
   }
