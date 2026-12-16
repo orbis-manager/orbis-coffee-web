@@ -26,7 +26,7 @@ export default function AdminLogin({
       onLogin(remember);
       return;
     }
-    setError("Incorrect username or password. Try the demo credentials shown below.");
+    setError("Incorrect username or password.");
   }
 
   return (
@@ -75,10 +75,6 @@ export default function AdminLogin({
               <span>Sign in</span><span className="inline-flex items-center gap-space-xs"><Icon name="arrowForward" className="w-4 h-4" /><Icon name="lock" className="w-4 h-4" /></span>
             </Button>
           </form>
-
-          <div className="mt-space-lg rounded bg-surface-container-low px-space-md py-space-sm">
-            <Text as="p" scale="label-sm" className="text-on-surface-variant">Demo credentials: <strong className="text-primary">admin / admin</strong></Text>
-          </div>
         </section>
 
         <Link href="/vi" className="mt-space-lg mx-auto inline-flex items-center justify-center gap-space-xs font-sans text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors">
